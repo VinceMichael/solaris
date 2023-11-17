@@ -1,23 +1,17 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.19;
 
-import { Ownable } from "openzeppelin-contracts/contracts/access/Ownable.sol";
 import { IERC20 } from "openzeppelin-contracts/contracts/token/ERC20/IERC20.sol";
 import { SafeERC20 } from "openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol";
 
+import { BaseArbitrageur } from "./base/BaseArbitrageur.sol";
 import { UniswapV3Mixin } from "./mixins/UniswapV3Mixin.sol";
 import { VelodromeV2Mixin } from "./mixins/VelodromeV2Mixin.sol";
 
-contract Arbitrageur is Ownable, VelodromeV2Mixin, UniswapV3Mixin {
+contract Arbitrageur is BaseArbitrageur, VelodromeV2Mixin, UniswapV3Mixin {
     using SafeERC20 for IERC20;
 
-    error NoProfit();
-
     // external
-
-    function withdrawAll(address token) external onlyOwner {
-        IERC20(token).safeTransfer(owner(), IERC20(token).balanceOf(address(this)));
-    }
 
     function arbitrageVelodromeV2toUniswapV3(
         address tokenIn,
